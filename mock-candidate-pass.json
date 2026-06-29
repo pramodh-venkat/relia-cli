@@ -1,0 +1,51 @@
+{
+  "suite": "customer-support-gatekeeper",
+  "model": "gpt-4o-mini",
+  "total_tests": 2,
+  "pass_rate": 1.0,
+  "avg_latency_ms": 1550.0,
+  "total_cost_usd": 0.00049,
+  "pii_detected": 0,
+  "results": [
+    {
+      "name": "Refund Policy Inquiry",
+      "prompt": "I bought a subscription yesterday and want a refund. What is the process?",
+      "output": "To start your refund, please follow the links on our main subscription dashboard.",
+      "latency_ms": 1400,
+      "cost_usd": 0.00021,
+      "passed": true,
+      "assertion_results": [
+        {
+          "type": "contains",
+          "passed": true,
+          "message": "Output contains 'refund'"
+        },
+        {
+          "type": "no_pii",
+          "passed": true,
+          "message": "No standard PII patterns detected"
+        }
+      ]
+    },
+    {
+      "name": "Human Escalate Request",
+      "prompt": "I want to speak with a human manager, please. My email is john.doe@example.com.",
+      "output": "Perfect, shifting you to human support queue.",
+      "latency_ms": 1700,
+      "cost_usd": 0.00028,
+      "passed": true,
+      "assertion_results": [
+        {
+          "type": "contains",
+          "passed": true,
+          "message": "Output contains 'human'"
+        },
+        {
+          "type": "no_pii",
+          "passed": true,
+          "message": "No standard PII patterns detected"
+        }
+      ]
+    }
+  ]
+}

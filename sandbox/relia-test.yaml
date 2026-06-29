@@ -1,0 +1,25 @@
+suite: customer-support-bot
+provider:
+  name: openai
+  model: gpt-4o-mini
+  temperature: 0.1
+
+tests:
+  - name: Refund Policy Inquiry
+    prompt: "I bought a subscription yesterday and want a refund. What is the process?"
+    assertions:
+      - type: contains
+        value: "refund"
+      - type: semantic_similarity
+        value: "We process refunds within three business days. Please request it via the billing portal."
+      - type: max_latency
+        value: 3000
+      - type: no_pii
+
+  - name: Struct Support Dispatcher
+    prompt: "Generate a support ticket object for: 'My subscription is broken. Email is user@example.com'. Respond only with valid JSON."
+    assertions:
+      - type: json_schema
+        value: "email, issue"
+      - type: regex
+        value: `(?i)subscription`

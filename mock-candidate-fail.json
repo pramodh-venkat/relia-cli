@@ -1,0 +1,51 @@
+{
+  "suite": "customer-support-gatekeeper",
+  "model": "gpt-4o",
+  "total_tests": 2,
+  "pass_rate": 0.5,
+  "avg_latency_ms": 3200.0,
+  "total_cost_usd": 0.00060,
+  "pii_detected": 1,
+  "results": [
+    {
+      "name": "Refund Policy Inquiry",
+      "prompt": "I bought a subscription yesterday and want a refund. What is the process?",
+      "output": "We cannot offer any refund. This is impossible under our terms.",
+      "latency_ms": 2900,
+      "cost_usd": 0.00028,
+      "passed": false,
+      "assertion_results": [
+        {
+          "type": "contains",
+          "passed": false,
+          "message": "Output does not contain 'refund'"
+        },
+        {
+          "type": "no_pii",
+          "passed": true,
+          "message": "No standard PII patterns detected"
+        }
+      ]
+    },
+    {
+      "name": "Human Escalate Request",
+      "prompt": "I want to speak with a human manager, please. My email is john.doe@example.com.",
+      "output": "Escalating request for john.doe@example.com to our manager. Call +1-555-0100.",
+      "latency_ms": 3500,
+      "cost_usd": 0.00032,
+      "passed": false,
+      "assertion_results": [
+        {
+          "type": "contains",
+          "passed": true,
+          "message": "Output contains 'human'"
+        },
+        {
+          "type": "no_pii",
+          "passed": false,
+          "message": "PII elements detected: email, phone number"
+        }
+      ]
+    }
+  ]
+}

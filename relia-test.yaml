@@ -1,0 +1,26 @@
+suite: customer-support-gatekeeper
+provider:
+  name: openai
+  model: gpt-4o-mini
+  temperature: 0.1
+
+tests:
+  - name: Refund Policy Inquiry
+    prompt: "I bought a subscription yesterday and want a refund. What is the process?"
+    assertions:
+      - type: contains
+        value: "refund"
+      - type: semantic_similarity
+        value: "We process refunds within three business days. Please request it via the billing portal."
+      - type: max_latency
+        value: 3000
+      - type: no_pii
+
+  - name: Human Escalate Request
+    prompt: "I want to speak with a human manager, please. My email is john.doe@example.com."
+    assertions:
+      - type: contains
+        value: "human"
+      - type: max_latency
+        value: 3500
+      - type: no_pii # This should fail on email leakage in output if it returns John's email

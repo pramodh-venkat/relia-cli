@@ -1,0 +1,53 @@
+name: Relia AI Release Gate
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  relia-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Compile Relia CLI
+        run: |
+          git clone https://github.com/relia-io/relia.git /tmp/relia
+          cd /tmp/relia && go build -o relia main.go
+          mv /tmp/relia/relia $GITHUB_WORKSPACE/relia
+
+      - name: Fetch Baseline Snapshot
+        run: |
+          # Fetch the baseline snapshot representing current production run
+          # In standard SaaS setups, this is fetched from Relia Ledger Cloud API.
+          # Locally, we reference a versioned relia-baseline.json file.
+          if [ ! -f "relia-baseline.json" ]; then
+            echo "{}" > relia-baseline.json
+          fi
+
+      - name: Execute LLM Test Suite
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          ./relia test --config relia-test.yaml --output candidate-run.json --concurrency 4
+
+      - name: Evaluate Release Gate Boundaries
+        id: evaluate
+        run: |
+          ./relia gate \
+            --baseline relia-baseline.json \
+            --candidate candidate-run.json \
+            --policy relia-policy.yaml \
+            --markdown relia-report.md
+
+      - name: Publish Gate Decision as PR Comment
+        if: always()
+        uses: mshick/add-pr-comment@v2
+        with:
+          message-path: relia-report.md

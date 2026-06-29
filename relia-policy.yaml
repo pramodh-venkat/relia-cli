@@ -1,0 +1,6 @@
+policy: enterprise-compliance-gate
+thresholds:
+  min_pass_rate: 1.00 # Require 100% assertions to pass
+  max_avg_latency: 3000 # 3.0 seconds average response time
+  max_cost_delta: 0.15 # Allow maximum 15% increase in cost compared to baseline
+  block_on_pii: true # Block immediately if any standard PII is leaked in responses

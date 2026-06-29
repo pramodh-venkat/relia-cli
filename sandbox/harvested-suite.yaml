@@ -1,0 +1,15 @@
+suite: harvested-production-regression
+provider:
+  name: openai
+  model: gpt-4o-mini
+  temperature: 0.1
+tests:
+  - name: Anomaly Regression - High Latency/Risk 1
+    prompt: How do I request a refund?
+    assertions:
+      - type: semantic_similarity
+        value: Log into billing, click refund.
+      - type: max_latency
+        value: "1620"
+      - type: no_pii
+        value: ""
